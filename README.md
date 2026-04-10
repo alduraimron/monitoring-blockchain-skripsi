@@ -115,7 +115,8 @@ scrape_configs:
       - targets: ["10.34.100.176:6060"]
         labels:
           node: "VM-4"
-          kelompok: "K4```
+          kelompok: "K4"
+```
 
 ### alert.rules.yml
 
@@ -152,7 +153,7 @@ route:
 receivers:
   - name: 'discord'
     discord_configs:
-      - webhook_url: 'https://discord.com/api/webhooks/1490604417748307968/sTQi08Rr9wICoroHL2iiKRz3J_3Rf_2Na05X09Xd30TKqQ9Hi0aeHUl02d8Z8xMv2Z2S'
+      - webhook_url: '[DISCORD_WEBHOOK]'
         title: >-
           {{ if eq .Status "firing" }}🔴 ALERT{{ else }}🟢 RESOLVED{{ end }}
         message: |
