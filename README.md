@@ -224,7 +224,7 @@ Buka `http://10.34.100.176:3000` — login dengan `admin / admin`.
 
 ### Import Dashboard
 1. Klik **Dashboards → New → Import**
-2. Masukkan ID: `16689`
+2. Masukkan ID: `18643`
 3. Klik **Load**
 4. Pilih data source Prometheus yang baru dibuat
 5. Klik **Import**
@@ -296,86 +296,6 @@ Notifikasi Discord langsung masuk tanpa perlu matikan apapun.
 | Alert | Kondisi | Severity | Delay |
 |-------|---------|----------|-------|
 | `NodeDown` | Node tidak bisa diakses | critical | 30 detik |
-| `NodeIsolated` | Peer count = 0 | critical | 1 menit |
-| `PeerCountLow` | Peer count < 2 | warning | 2 menit |
-| `BlockNotProgressing` | Block tidak bertambah | critical | 5 menit |
-| `BlockBehind` | Tertinggal > 10 blok | warning | 2 menit |
-| `TxPoolPendingHigh` | Pending tx > 100 | warning | 5 menit |
-
----
-
-*Dokumen ini merupakan panduan setup monitoring untuk tugas Sistem Komputasi Terdistribusi Kelas A.*
-*Node monitoring dijalankan di VM-4 (K4 – Universitas Sumatera Utara).*
-## Verifikasi
-
-```bash
-# Cek Prometheus bisa scrape Geth
-curl -s http://localhost:9090/api/v1/targets | python3 -m json.tool | grep -E "health|job"
-
-# Cek alert rules valid
-docker exec prometheus promtool check rules /etc/prometheus/alert.rules.yml
-
-# Cek peer count node kamu
-curl -s -X POST http://localhost:8545 \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}'
-```
-
----
-
-## Test Alert (Simulasi Node Mati)
-
-### Opsi 1 — Stop Geth sementara
-```bash
-pkill geth
-# Tunggu 30 detik → notif Discord masuk
-# Jalankan lagi Geth → notif resolved masuk
-```
-
-### Opsi 2 — Fire alert manual (tanpa matikan Geth)
-```bash
-curl -X POST http://localhost:9093/api/v1/alerts \
-  -H "Content-Type: application/json" \
-  -d '[{
-    "labels": {
-      "alertname": "NodeDown",
-      "node": "VM-4",
-      "kelompok": "K4",
-      "severity": "critical"
-    },
-    "annotations": {
-      "summary": "Node VM-4 (K4) MATI"
-    }
-  }]'
-```
-
-Notifikasi Discord langsung masuk tanpa perlu matikan apapun.
-
----
-
-## Struktur File
-
-```
-~/case-base/monitoring/
-├── prometheus.yml          ← konfigurasi scrape semua node
-├── alert.rules.yml         ← aturan alert (NodeDown, BlockStuck, dll)
-├── alertmanager.yml        ← konfigurasi notifikasi Discord
-├── prometheus-data/        ← data time series (otomatis)
-└── grafana-data/           ← dashboard & config Grafana (otomatis)
-```
-
----
-
-## Ringkasan Alert
-
-| Alert | Kondisi | Severity | Delay |
-|-------|---------|----------|-------|
-| `NodeDown` | Node tidak bisa diakses | critical | 30 detik |
-| `NodeIsolated` | Peer count = 0 | critical | 1 menit |
-| `PeerCountLow` | Peer count < 2 | warning | 2 menit |
-| `BlockNotProgressing` | Block tidak bertambah | critical | 5 menit |
-| `BlockBehind` | Tertinggal > 10 blok | warning | 2 menit |
-| `TxPoolPendingHigh` | Pending tx > 100 | warning | 5 menit |
 
 ---
 
