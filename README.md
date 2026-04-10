@@ -52,6 +52,8 @@ Output harus muncul baris-baris seperti `geth_p2p_peers 0`.
 
 ## Install Docker (jika belum ada)
 
+actually i'am using method from docker docs to install it 
+
 ```bash
 sudo apt-get update
 sudo apt-get install -y docker.io
