@@ -1,0 +1,12 @@
+groups:
+  - name: node-availability
+    rules:
+
+      - alert: NodeDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node {{ $labels.node }} ({{ $labels.kelompok }})"
+          description: "Tidak dapat dihubungi lebih dari 30 detik."

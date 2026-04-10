@@ -1,0 +1,23 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname', 'node']
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 30m
+  receiver: 'discord'
+
+receivers:
+  - name: 'discord'
+    discord_configs:
+      - webhook_url: 'https://discord.com/api/webhooks/1490604417748307968/sTQi08Rr9wICoroHL2iiKRz3J_3Rf_2Na05X09Xd30TKqQ9Hi0aeHUl02d8Z8xMv2Z2S'
+        title: >-
+          {{ if eq .Status "firing" }}🔴 ALERT{{ else }}🟢 RESOLVED{{ end }}
+        message: |
+          {{ range .Alerts }}
+          **{{ .Annotations.summary }}**
+          Node: {{ .Labels.node }} | Kelompok: {{ .Labels.kelompok }}
+          Severity: {{ .Labels.severity }}
+          Status: {{ .Status }}
+          {{ end }}

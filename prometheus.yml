@@ -1,0 +1,46 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["172.17.0.1:9093"]
+
+rule_files:
+  - "alert.rules.yml"
+
+scrape_configs:
+  - job_name: "blockchain-nodes"
+    scrape_interval: 10s
+    metrics_path: /debug/metrics/prometheus
+    static_configs:
+      - targets: ["10.34.100.173:6060"]
+        labels:
+          node: "VM-1"
+          kelompok: "K1"
+          universitas: "Tel-U"
+
+      - targets: ["10.34.100.174:6060"]
+        labels:
+          node: "VM-2"
+          kelompok: "K2"
+          universitas: "UB"
+
+      - targets: ["10.34.100.177:6060"]
+        labels:
+          node: "VM-3"
+          kelompok: "K3"
+          universitas: "UGM"
+
+      - targets: ["10.34.100.176:6060"]
+        labels:
+          node: "VM-4"
+          kelompok: "K4"
+          universitas: "USU"
+
+      - targets: ["10.34.100.187:6060"]
+        labels:
+          node: "MVP"
+          kelompok: "MVP"
+          universitas: "MVP"
